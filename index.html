@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz on 'Moha'</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+Gujarati:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans', 'Noto Sans Gujarati', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .lang-gu { font-family: 'Noto Sans Gujarati', sans-serif; }
+        .lang-hi { font-family: 'Noto Sans', sans-serif; }
+        .lang-en { font-family: 'Inter', sans-serif; }
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .correct {
+            background-color: #22c55e !important; /* green-500 */
+            color: white !important;
+            border-color: #16a34a !important; /* green-600 */
+            transform: scale(1.02);
+        }
+        .incorrect {
+            background-color: #ef4444 !important; /* red-500 */
+            color: white !important;
+            border-color: #dc2626 !important; /* red-600 */
+        }
+        .disabled-options .option-btn {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container mx-auto max-w-2xl p-4">
+        
+        <!-- Header -->
+        <header class="bg-white rounded-xl shadow-md p-6 mb-6 text-center">
+            <h1 id="main-title" class="text-3xl font-bold text-blue-600 mb-4">આત્માનો શત્રુ 'મોહ'</h1>
+            <p id="author-info" class="text-sm text-gray-500">પૂ. આ. ભ. શ્રીમદ્ વિજય નરરત્નસૂરીશ્વરજી મહારાજા | સંકલિત: મનીષ વી. શાહ</p>
+            <div class="flex justify-center space-x-2 mt-4">
+                <button onclick="changeLanguage('gu')" class="lang-btn bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded-lg shadow">ગુજરાતી</button>
+                <button onclick="changeLanguage('hi')" class="lang-btn bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-4 rounded-lg shadow">हिन्दी</button>
+                <button onclick="changeLanguage('en')" class="lang-btn bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2 px-4 rounded-lg shadow">English</button>
+            </div>
+        </header>
+
+        <!-- Quiz Container -->
+        <main id="quiz-container">
+            <!-- Questions will be dynamically inserted here -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center mt-8 text-gray-500 text-sm">
+            <p>Contact: મનીષ વી. શાહ (વડોદરા) - 9429926447</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- QUIZ DATA ---
+        const quizData = {
+            gu: {
+                title: "આત્માનો શત્રુ 'મોહ'",
+                questions: [
+                    // Chapter Questions
+                    {
+                        question: "જગતના તમામ જીવોના દુઃખના મૂળમાં શું છુપાયેલું છે?",
+                        options: ["ક્રોધ", "માન", "મોહ", "લોભ"],
+                        answer: 2,
+                        explanation: "પ્રવચન અનુસાર, જગતના તમામ જીવોના દુઃખના મૂળમાં 'મોહ' છુપાયેલો છે, જેના કારણે આત્મા આત્મભાન ભૂલી ગયો છે."
+                    },
+                    {
+                        question: "જ્યારે મોહનીય કર્મ નબળું પડે છે, ત્યારે આત્માના ગુણસ્થાનકનું શું થાય છે?",
+                        options: ["નીચું જાય છે", "સ્થિર રહે છે", "ઊંચું જાય છે", "નાશ પામે છે"],
+                        answer: 2,
+                        explanation: "જેમ જેમ મોહ નબળો પડતો જાય છે, તેમ તેમ આત્માનું ગુણસ્થાનક ઊંચું જાય છે અને આત્મિક વિકાસ થાય છે."
+                    },
+                    {
+                        question: "સંપૂર્ણ મોહનો ક્ષય થતાં જીવને કયું ગુણસ્થાનક પ્રગટે છે?",
+                        options: ["૧૧મું", "૧૨મું", "૧૩મું", "૧૪મું"],
+                        answer: 1,
+                        explanation: "સંપૂર્ણ મોહનો ક્ષય થતાં જીવને બારમું ગુણસ્થાનક પ્રગટે છે, જેને 'ક્ષીણ મોહ વિતરાગ' કહેવાય છે."
+                    },
+                    {
+                        question: "૧૩મા ગુણસ્થાનકને શું કહેવાય છે?",
+                        options: ["ક્ષીણ મોહ", "અયોગી કેવળી", "સહયોગી કેવળી", "સિદ્ધ"],
+                        answer: 2,
+                        explanation: "કેવળજ્ઞાનની પ્રાપ્તિ થવી તે ૧૩મું ગુણસ્થાનક છે, જેને 'સહયોગી કેવળી' કહેવાય છે, કારણ કે તેઓ મન, વચન, કાયાથી સક્રિય હોય છે."
+                    },
+                    {
+                        question: "કયા ગુણસ્થાનકમાં મન, વચન અને કાયાના યોગો સંપૂર્ણપણે સ્થગિત થઈ જાય છે?",
+                        options: ["૧૨મા", "૧૩મા", "૧૪મા", "સિદ્ધ દશામાં"],
+                        answer: 2,
+                        explanation: "૧૪મા ગુણસ્થાનક 'અયોગી કેવળી'માં ભગવાન મન, વચન અને કાયાના યોગોને પૂર્ણ રૂપે સ્થગિત કરી દે છે."
+                    },
+                    {
+                        question: "મિથ્યાત્વની સાચી વ્યાખ્યા શું છે?",
+                        options: ["જે મારું હતું તેને મારું માનવું", "મારું ન હતું તેને મારું કરી માનવું", "બધું જ મારું છે એમ માનવું", "કંઈ પણ મારું નથી એમ માનવું"],
+                        answer: 1,
+                        explanation: "મિથ્યાત્વ એટલે 'મારું ન હતું તેને મારું કરી માન્યું, અને મારું હતું તેને નહીં પીછાણ્યું'. આ એક બુદ્ધિનો ભ્રમ છે."
+                    },
+                    {
+                        question: "શરીર, પરિવાર અને સંપત્તિ જેવા પદાર્થોમાં પોતાનાપણાની બુદ્ધિ રાખવી એ શું છે?",
+                        options: ["સમ્યકત્વ", "જ્ઞાન", "ચારિત્ર", "મિથ્યાત્વ"],
+                        answer: 3,
+                        explanation: "આ બધા પુદ્ગલ પદાર્થોમાં પોતાનાપણાની બુદ્ધિ કરવી એ જ મિથ્યાત્વ છે, કારણ કે તે કાયમ ટકવાના નથી."
+                    },
+                    {
+                        question: "આત્માનો વિકાસ ક્યારે સંભવ છે?",
+                        options: ["જ્યારે પુદ્ગલના ગુણોમાં રમીએ", "જ્યારે પરથી દ્રષ્ટિ પાછી વળે", "જ્યારે વધુ સંપત્તિ મળે", "જ્યારે સમાજમાં યશ મળે"],
+                        answer: 1,
+                        explanation: "જ્યારે પોતાની (આત્માની) ઓળખાણ થાય અને પર (પુદ્ગલ) પદાર્થોથી દ્રષ્ટિ પાછી વળે, ત્યારે જ આત્માનો વિકાસ સંભવ છે."
+                    },
+                    {
+                        question: "મોક્ષ પામ્યા પછી આત્મા ક્યાં જાય છે?",
+                        options: ["સ્વર્ગમાં", "નરકમાં", "સિદ્ધશીલા પર", "ફરી મનુષ્ય ભવમાં"],
+                        answer: 2,
+                        explanation: "આઠેય કર્મોનો ક્ષય થતાં આત્મા શરીરમાંથી નીકળી સિદ્ધશીલા પર મોક્ષે પધારે છે અને અનંત સુખ ભોગવે છે."
+                    },
+                    {
+                        question: "'ગુપ્તિ' અને 'અયોગી દશા' વચ્ચે મુખ્ય ભેદ શું છે?",
+                        options: ["બંને સમાન છે", "ગુપ્તિ પ્રયત્નપૂર્વક છે, અયોગી દશા સહજ છે", "ગુપ્તિમાં વિચાર આવે, અયોગીમાં નહીં", "ગુપ્તિ કેવળીને હોય, અયોગી છદ્મસ્થને હોય"],
+                        answer: 1,
+                        explanation: "ગુપ્તિ એ પ્રયત્નપૂર્વકનો સંયમ છે, જ્યારે અયોગી દશામાં પ્રવૃત્તિ કરવાની વૃત્તિઓ જ પૂર્ણ રૂપે ખતમ થઈ ગઈ હોય છે."
+                    },
+                    {
+                        question: "૧૩મા ગુણસ્થાનકે પહોંચેલા કેવળજ્ઞાની ભગવાનને શું કહેવાય છે?",
+                        options: ["અયોગી કેવળી", "ક્ષીણ મોહ", "સહયોગી કેવળી", "તીર્થંકર"],
+                        answer: 2,
+                        explanation: "૧૩મા ગુણસ્થાનકે પહોંચેલા કેવળજ્ઞાની ભગવાન 'સહયોગી કેવળી' કહેવાય છે કારણ કે તેઓ મન, વચન અને કાયાના યોગથી સક્રિય હોય છે."
+                    },
+                    {
+                        question: "બધી જ તીર્થંકર ભગવંતોની દેશનાઓનો સાર શું છે?",
+                        options: ["દાન આપવું", "તપ કરવું", "મોહને ઓળખીને ક્ષીણ કરવો", "યાત્રા કરવી"],
+                        answer: 2,
+                        explanation: "તમામ તીર્થંકર ભગવંતોની દેશનાઓનો સાર એક જ છે: મોહને ઓળખો, તેને ક્ષીણ કરો અને શુદ્ધ આત્મસ્વરૂપને પ્રગટ કરો."
+                    },
+                    {
+                        question: "કરેલો ધર્મ 'સમ્યક ધર્મ' ક્યારે બની શકે છે?",
+                        options: ["જ્યારે ખૂબ દાન આપીએ", "જ્યારે મિથ્યાત્વ તૂટે", "જ્યારે ઉપવાસ કરીએ", "જ્યારે તીર્થયાત્રા કરીએ"],
+                        answer: 1,
+                        explanation: "જ્યાં સુધી મિથ્યાત્વ ન તૂટે અને સ્વની ઓળખાણ ન થાય, ત્યાં સુધી કરેલો ધર્મ 'સમ્યક ધર્મ' બની શકતો નથી."
+                    },
+                    {
+                        question: "પુદ્ગલના ગુણધર્મો કયા છે?",
+                        options: ["જ્ઞાન, દર્શન, ચારિત્ર", "સુખ, શાંતિ, આનંદ", "રૂપ, રસ, ગંધ, સ્પર્શ", "ક્રોધ, માન, માયા, લોભ"],
+                        answer: 2,
+                        explanation: "રૂપ (રંગ), રસ (સ્વાદ), ગંધ, અને સ્પર્શ એ પુદ્ગલના ગુણધર્મો છે, આત્માના નહીં."
+                    },
+                    {
+                        question: "આત્માના ગુણોમાં રમવાથી શું થાય છે?",
+                        options: ["સંસારની વૃદ્ધિ થાય છે", "સંસાર ક્ષીણ થાય છે", "દુઃખ વધે છે", "ભૌતિક સંપત્તિ મળે છે"],
+                        answer: 1,
+                        explanation: "આત્માના ગુણોમાં રમવું એ સંસારને ક્ષીણ કરનારું અને મોક્ષ તરફ લઈ જનારું છે."
+                    },
+                    {
+                        question: "ભગવાન મહાવીર સ્વામીએ અંતિમ ૪૮ કલાક નિરંતર દેશના કેમ આપી?",
+                        options: ["તેમની ઈચ્છા હતી", "લોકોની માંગ હતી", "તીર્થંકર નામકર્મ ખપાવવાનું બાકી હતું", "તેમનું આયુષ્ય કર્મ વધુ હતું"],
+                        answer: 2,
+                        explanation: "ભગવાન મહાવીર સ્વામીનું તીર્થંકર નામકર્મ વધુ બાકી હતું, તેથી તેમણે તેને ખપાવવા માટે નિરંતર દેશના આપી."
+                    },
+                    {
+                        question: "સિદ્ધ ભગવંતોના સુખનું શું થાય છે?",
+                        options: ["સમય જતાં ઘટે છે", "ક્યારેય ઘટતું નથી", "વધતું-ઘટતું રહે છે", "બીજા જીવોને વહેંચાઈ જાય છે"],
+                        answer: 1,
+                        explanation: "સિદ્ધ ભગવંતો અનંતકાળ સુધી આત્મસ્વરૂપના પરમ સુખનો અનુભવ કરે છે અને તેમના સુખમાં ક્યારેય ઘટાડો થતો નથી."
+                    },
+                    {
+                        question: "આત્માનો વિકાસક્રમ કયા કર્મ પર આધારિત છે?",
+                        options: ["જ્ઞાનાવરણીય કર્મ", "આયુષ્ય કર્મ", "મોહનીય કર્મ", "નામ કર્મ"],
+                        answer: 2,
+                        explanation: "આખો ચૌદ ગુણસ્થાનક સ્વરૂપ વિકાસક્રમ માત્ર મોહનીય કર્મ પર જ આધારિત છે."
+                    },
+                    {
+                        question: "આત્માનું સાચું સ્વરૂપ શું છે?",
+                        options: ["શરીર", "મન", "ચૈતન્ય સ્વરૂપ અને અવિનાશી", "સંપત્તિનો માલિક"],
+                        answer: 2,
+                        explanation: "'હું આત્મા છું, હું ચૈતન્ય સ્વરૂપ છું, હું અવિનાશી છું' એ સ્વની સાચી ઓળખાણ છે."
+                    },
+                    {
+                        question: "આધ્યાત્મ જગતમાં વિકાસ માટે શું વિચારવું જરૂરી છે?",
+                        options: ["બીજા લોકો શું કરે છે", "આત્માનો વિકાસ કેવી રીતે થાય", "વધુ પૈસા કેવી રીતે કમાવવા", "સમાજમાં પ્રતિષ્ઠા કેવી રીતે વધારવી"],
+                        answer: 1,
+                        explanation: "અધ્યાત્મ જગતમાં, પુદ્ગલની પંચાતમાં પડવાને બદલે આત્માનો વિકાસ અને શુદ્ધિ કેવી રીતે થાય તે વિચારવું અત્યંત આવશ્યક છે."
+                    },
+                    // Scenario Questions
+                    {
+                        question: "તમને એક નવો મોંઘો ફોન મળે છે અને તેના પ્રત્યે તમને ખૂબ જ ગર્વ અને આસક્તિ થાય છે. આ લાગણી શાનું ઉદાહરણ છે?",
+                        options: ["જ્ઞાન", "મોહ", "વૈરાગ્ય", "ચારિત્ર"],
+                        answer: 1,
+                        explanation: "ભૌતિક વસ્તુઓ પ્રત્યેની તીવ્ર આસક્તિ અને ગર્વ એ 'મોહ'નું સ્પષ્ટ ઉદાહરણ છે, જે આપણને પુદ્ગલ સાથે બાંધે છે."
+                    },
+                    {
+                        question: "તમારા મિત્રને પ્રમોશન મળે છે જે તમે ઈચ્છતા હતા, અને તમને ઈર્ષ્યા થાય છે. આના પર કાબૂ મેળવવા શું વિચારવું જોઈએ?",
+                        options: ["તે મિત્ર લાયક નથી", "હું વધુ મહેનત કરીશ", "સફળતા અને નિષ્ફળતા અનિત્ય છે", "હું નોકરી બદલી નાખીશ"],
+                        answer: 2,
+                        explanation: "આધ્યાત્મિક દ્રષ્ટિએ, સફળતા જેવી બાહ્ય બાબતો અનિત્ય છે. સાચું સુખ આત્મામાં છે, પદવીમાં નહીં. આ વિચાર મોહ ઘટાડે છે."
+                    },
+                    {
+                        question: "કોઈ તમારું અપમાન કરે છે અને તમને બદલો લેવાની તીવ્ર ઈચ્છા થાય છે. આધ્યાત્મિક વ્યક્તિ શું કરવાનો પ્રયાસ કરશે?",
+                        options: ["તેનું વધારે અપમાન કરશે", "ક્ષમાનો અભ્યાસ કરશે", "તેની સાથે સંબંધ તોડી નાખશે", "પોલીસ ફરિયાદ કરશે"],
+                        answer: 1,
+                        explanation: "સાચો અભ્યાસ એ સમજવાનો છે કે અપમાન શરીર કે અહંકારનું થયું છે, આત્માનું નહીં. તેથી, ક્ષમા અને શાંતિ જાળવવી એ મોહ પર વિજય છે."
+                    },
+                    {
+                        question: "તમે દાન કરો છો અને પછી વખાણની આશામાં બધાને તેના વિશે કહો છો. આ ઇચ્છા શાનું સ્વરૂપ છે?",
+                        options: ["ઉદારતા", "કરુણા", "યશ અને કીર્તિ માટેનો મોહ", "સમજદારી"],
+                        answer: 2,
+                        explanation: "વખાણ કે યશની ઈચ્છા રાખવી એ પણ એક પ્રકારનો મોહ અને મિથ્યાત્વ છે, જ્યાં આપણે બાહ્ય સ્વીકૃતિમાં સુખ શોધીએ છીએ."
+                    },
+                    {
+                        question: "તમે એક સુંદર કાર જોઈને વિચારો છો, 'જો મારી પાસે આ કાર હોત, તો હું ખરેખર સુખી હોત'. આ વિચાર શું છે?",
+                        options: ["એક સારો ધ્યેય", "વ્યવહારુ વિચાર", "પુદ્ગલમાં સુખ માનવાની ભ્રમણા", "આત્મવિશ્વાસ"],
+                        answer: 2,
+                        explanation: "આ મિથ્યાત્વ છે, જ્યાં આપણે માનીએ છીએ કે સાચું સુખ ભૌતિક પદાર્થો (પુદ્ગલ) માંથી મળે છે, જ્યારે વાસ્તવિક સુખ આત્માનો ગુણ છે."
+                    },
+                    {
+                        question: "તમે ઉપવાસ કરી રહ્યા છો પરંતુ સતત સ્વાદિષ્ટ ભોજન વિશે વિચારી રહ્યા છો. આ શું દર્શાવે છે?",
+                        options: ["મજબૂત ઈચ્છાશક્તિ", "શરીર તપ કરી રહ્યું છે પણ મન મોહમાં છે", "ભૂખ લાગવી સ્વાભાવિક છે", "તપ બરાબર નથી"],
+                        answer: 1,
+                        explanation: "શરીરથી તપ કરવા છતાં, જો મન ભોગવિલાસમાં અટવાયેલું રહે, તો તે દર્શાવે છે કે મોહ હજુ પણ પ્રબળ છે."
+                    },
+                    {
+                        question: "તમને સોશિયલ મીડિયા પર બીજાના જીવન સાથે પોતાની સરખામણી કરવાની આદત છે. આ પ્રવૃત્તિ શું મજબૂત કરે છે?",
+                        options: ["આત્મવિશ્વાસ", "જ્ઞાન", "મોહ અને અસંતોષ", "સામાજિક સંબંધો"],
+                        answer: 2,
+                        explanation: "સરખામણી કરવાથી ઈર્ષ્યા, અસંતોષ અને ભૌતિક વસ્તુઓ માટેની તૃષ્ણા વધે છે, જે મોહને વધુ ગાઢ બનાવે છે."
+                    },
+                    {
+                        question: "તમે દરરોજ 10 મિનિટ મૌન રહીને, ફક્ત તમારા વિચારોને જોવાનું નક્કી કરો છો. આ અભ્યાસનો હેતુ શું છે?",
+                        options: ["સમય બગાડવો", "કંટાળો દૂર કરવો", "મોહને નબળો પાડવો અને સ્વને સમજવું", "યાદશક્તિ વધારવી"],
+                        answer: 2,
+                        explanation: "આત્મ-નિરીક્ષણ અને સાક્ષીભાવ કેળવવાથી વિચારો અને લાગણીઓ પરની પકડ ઢીલી પડે છે, જે મોહને નબળો પાડવામાં અને આત્માને સમજવામાં મદદ કરે છે."
+                    },
+                    {
+                        question: "તમારા વ્યવસાયમાં વધુ નફો મેળવવા માટે તમને અપ્રમાણિક બનવાની તક મળે છે. સાચો નિર્ણય શું હશે?",
+                        options: ["તક ઝડપી લેવી", "કોઈને ખબર ન પડે તેમ કરવું", "અપ્રમાણિકતાનો ત્યાગ કરવો", "કોઈ નિષ્ણાતની સલાહ લેવી"],
+                        answer: 2,
+                        explanation: "આત્માની શુદ્ધિ માટે પ્રમાણિકતા અને નૈતિકતા જરૂરી છે. અપ્રમાણિકતાથી મેળવેલો લાભ કર્મના બંધન અને મોહને વધારે છે."
+                    },
+                    {
+                        question: "તમે જૂના કપડાંનો ત્યાગ કરી શકતા નથી કારણ કે તેની સાથે ઘણી યાદો જોડાયેલી છે. આ શું દર્શાવે છે?",
+                        options: ["સંગ્રહખોરી", "સંવેદનશીલતા", "ભૂતકાળ અને વસ્તુઓ પ્રત્યેનો મોહ", "કાળજી"],
+                        answer: 2,
+                        explanation: "નિર્જીવ વસ્તુઓ સાથે ભાવનાત્મક રીતે જોડાઈ જવું અને તેને છોડી ન શકવું એ પણ મોહનું એક સૂક્ષ્મ સ્વરૂપ છે."
+                    }
+                ]
+            },
+            hi: {
+                title: "आत्मा का शत्रु 'मोह'",
+                questions: [
+                    // Chapter Questions
+                    {
+                        question: "जगत के सभी जीवों के दुःख का मूल कारण क्या है?",
+                        options: ["क्रोध", "मान", "मोह", "लोभ"],
+                        answer: 2,
+                        explanation: "प्रवचन के अनुसार, जगत के सभी जीवों के दुःख का मूल कारण 'मोह' है, जिसके कारण आत्मा आत्म-बोध भूल गया है।"
+                    },
+                    {
+                        question: "जब मोहनीय कर्म कमजोर होता है, तो आत्मा के गुणस्थानक का क्या होता है?",
+                        options: ["नीचे जाता है", "स्थिर रहता है", "ऊपर जाता है", "नष्ट हो जाता है"],
+                        answer: 2,
+                        explanation: "जैसे-जैसे मोह कमजोर होता जाता है, आत्मा का गुणस्थानक ऊपर जाता है और आत्मिक विकास होता है।"
+                    },
+                    {
+                        question: "संपूर्ण मोह का क्षय होने पर जीव को कौन सा गुणस्थानक प्राप्त होता है?",
+                        options: ["११वां", "१२वां", "१३वां", "१४वां"],
+                        answer: 1,
+                        explanation: "संपूर्ण मोह का क्षय होने पर जीव को बारहवां गुणस्थानक प्राप्त होता है, जिसे 'क्षीण मोह वीतराग' कहा जाता है।"
+                    },
+                    {
+                        question: "१३वें गुणस्थानक को क्या कहा जाता है?",
+                        options: ["क्षीण मोह", "अयोगी केवली", "सहयोगी केवली", "सिद्ध"],
+                        answer: 2,
+                        explanation: "केवलज्ञान की प्राप्ति होना १३वां गुणस्थानक है, जिसे 'सहयोगी केवली' कहा जाता है, क्योंकि वे मन, वचन और काया से सक्रिय होते हैं।"
+                    },
+                    {
+                        question: "किस गुणस्थानक में मन, वचन और काया के योग पूरी तरह से रुक जाते हैं?",
+                        options: ["१२वें में", "१३वें में", "१४वें में", "सिद्ध दशा में"],
+                        answer: 2,
+                        explanation: "१४वें गुणस्थानक 'अयोगी केवली' में भगवान मन, वचन और काया के योगों को पूरी तरह से रोक देते हैं।"
+                    },
+                    {
+                        question: "मिथ्यात्व की सही परिभाषा क्या है?",
+                        options: ["जो मेरा था उसे मेरा मानना", "जो मेरा नहीं था उसे मेरा मान लेना", "सब कुछ मेरा है ऐसा मानना", "कुछ भी मेरा नहीं है ऐसा मानना"],
+                        answer: 1,
+                        explanation: "मिथ्यात्व का अर्थ है 'जो मेरा नहीं था उसे मेरा मान लिया, और जो मेरा था उसे नहीं पहचाना'। यह बुद्धि का एक भ्रम है।"
+                    },
+                    {
+                        question: "शरीर, परिवार और संपत्ति जैसे पदार्थों में अपनेपन का भाव रखना क्या है?",
+                        options: ["सम्यक्त्व", "ज्ञान", "चारित्र", "मिथ्यात्व"],
+                        answer: 3,
+                        explanation: "इन सभी पुद्गल पदार्थों में अपनेपन का भाव रखना ही मिथ्यात्व है, क्योंकि वे स्थायी नहीं हैं।"
+                    },
+                    {
+                        question: "आत्मा का विकास कब संभव है?",
+                        options: ["जब पुद्गल के गुणों में रमते हैं", "जब पर-पदार्थों से दृष्टि हटती है", "जब अधिक संपत्ति मिलती है", "जब समाज में यश मिलता है"],
+                        answer: 1,
+                        explanation: "जब अपनी (आत्मा की) पहचान होती है और पर (पुद्गल) पदार्थों से दृष्टि हटती है, तभी आत्मा का विकास संभव है।"
+                    },
+                    {
+                        question: "मोक्ष प्राप्त करने के बाद आत्मा कहाँ जाती है?",
+                        options: ["स्वर्ग में", "नरक में", "सिद्धशिला पर", "फिर से मनुष्य जन्म में"],
+                        answer: 2,
+                        explanation: "आठों कर्मों का क्षय होने पर आत्मा शरीर से निकलकर सिद्धशिला पर मोक्ष में चली जाती है और अनंत सुख भोगती है।"
+                    },
+                    {
+                        question: "'गुप्ति' और 'अयोगी दशा' के बीच मुख्य अंतर क्या है?",
+                        options: ["दोनों समान हैं", "गुप्ति प्रयासपूर्वक है, अयोगी दशा सहज है", "गुप्ति में विचार आते हैं, अयोगी में नहीं", "गुप्ति केवली को होती है, अयोगी छद्मस्थ को होती है"],
+                        answer: 1,
+                        explanation: "गुप्ति एक प्रयासपूर्वक संयम है, जबकि अयोगी दशा में प्रवृत्ति करने की वृत्तियाँ ही पूरी तरह से समाप्त हो जाती हैं।"
+                    },
+                     {
+                        question: "१३वें गुणस्थानक पर पहुँचे केवलज्ञानी भगवान को क्या कहा जाता है?",
+                        options: ["अयोगी केवली", "क्षीण मोह", "सहयोगी केवली", "तीर्थंकर"],
+                        answer: 2,
+                        explanation: "१३वें गुणस्थानक पर पहुँचे केवलज्ञानी भगवान 'सहयोगी केवली' कहलाते हैं क्योंकि वे मन, वचन और काया के योग से सक्रिय होते हैं।"
+                    },
+                    {
+                        question: "सभी तीर्थंकर भगवंतों के उपदेशों का सार क्या है?",
+                        options: ["दान देना", "तप करना", "मोह को पहचानकर उसका क्षय करना", "यात्रा करना"],
+                        answer: 2,
+                        explanation: "सभी तीर्थंकर भगवंतों के उपदेशों का सार एक ही है: मोह को पहचानें, उसका क्षय करें और शुद्ध आत्मस्वरूप को प्रकट करें।"
+                    },
+                    {
+                        question: "किया गया धर्म 'सम्यक् धर्म' कब बन सकता है?",
+                        options: ["जब बहुत दान दें", "जब मिथ्यात्व टूट जाए", "जब उपवास करें", "जब तीर्थयात्रा करें"],
+                        answer: 1,
+                        explanation: "जब तक मिथ्यात्व नहीं टूटता और स्व की पहचान नहीं होती, तब तक किया गया धर्म 'सम्यक् धर्म' नहीं बन सकता।"
+                    },
+                    {
+                        question: "पुद्गल के गुणधर्म क्या हैं?",
+                        options: ["ज्ञान, दर्शन, चारित्र", "सुख, शांति, आनंद", "रूप, रस, गंध, स्पर्श", "क्रोध, मान, माया, लोभ"],
+                        answer: 2,
+                        explanation: "रूप (रंग), रस (स्वाद), गंध, और स्पर्श पुद्गल के गुणधर्म हैं, आत्मा के नहीं।"
+                    },
+                    {
+                        question: "आत्मा के गुणों में रमने से क्या होता है?",
+                        options: ["संसार की वृद्धि होती है", "संसार का क्षय होता है", "दुःख बढ़ता है", "भौतिक संपत्ति मिलती है"],
+                        answer: 1,
+                        explanation: "आत्मा के गुणों में रमना संसार का क्षय करने वाला और मोक्ष की ओर ले जाने वाला है।"
+                    },
+                     {
+                        question: "भगवान महावीर स्वामी ने अंतिम ४८ घंटे लगातार उपदेश क्यों दिया?",
+                        options: ["उनकी इच्छा थी", "लोगों की मांग थी", "तीर्थंकर नामकर्म का क्षय करना बाकी था", "उनका आयुष्य कर्म अधिक था"],
+                        answer: 2,
+                        explanation: "भगवान महावीर स्वामी का तीर्थंकर नामकर्म अधिक शेष था, इसलिए उन्होंने उसका क्षय करने के लिए निरंतर उपदेश दिया।"
+                    },
+                    {
+                        question: "सिद्ध भगवंतों के सुख का क्या होता है?",
+                        options: ["समय के साथ घटता है", "कभी नहीं घटता", "बढ़ता-घटता रहता है", "अन्य जीवों में बंट जाता है"],
+                        answer: 1,
+                        explanation: "सिद्ध भगवंत अनंत काल तक आत्मस्वरूप के परम सुख का अनुभव करते हैं और उनके सुख में कभी कमी नहीं आती।"
+                    },
+                    {
+                        question: "आत्मा का विकासक्रम किस कर्म पर आधारित है?",
+                        options: ["ज्ञानावरणीय कर्म", "आयुष्य कर्म", "मोहनीय कर्म", "नाम कर्म"],
+                        answer: 2,
+                        explanation: "संपूर्ण चौदह गुणस्थानक स्वरूप विकासक्रम केवल मोहनीय कर्म पर ही आधारित है।"
+                    },
+                    {
+                        question: "आत्मा का सच्चा स्वरूप क्या है?",
+                        options: ["शरीर", "मन", "चैतन्य स्वरूप और अविनाशी", "संपत्ति का स्वामी"],
+                        answer: 2,
+                        explanation: "'मैं आत्मा हूँ, मैं चैतन्य स्वरूप हूँ, मैं अविनाशी हूँ' यह स्व की सच्ची पहचान है।"
+                    },
+                    {
+                        question: "अध्यात्म जगत में विकास के लिए क्या सोचना आवश्यक है?",
+                        options: ["दूसरे लोग क्या करते हैं", "आत्मा का विकास कैसे हो", "अधिक पैसे कैसे कमाएं", "समाज में प्रतिष्ठा कैसे बढ़ाएं"],
+                        answer: 1,
+                        explanation: "अध्यात्म जगत में, पुद्गल के मामलों में पड़ने के बजाय यह सोचना अत्यंत आवश्यक है कि आत्मा का विकास और शुद्धि कैसे हो।"
+                    },
+                    // Scenario Questions
+                    {
+                        question: "आपको एक नया महंगा फोन मिलता है और आपको उस पर बहुत गर्व और लगाव महसूस होता है। यह भावना किसका उदाहरण है?",
+                        options: ["ज्ञान", "मोह", "वैराग्य", "चारित्र"],
+                        answer: 1,
+                        explanation: "भौतिक वस्तुओं के प्रति तीव्र लगाव और गर्व 'मोह' का स्पष्ट उदाहरण है, जो हमें पुद्गल से बांधता है।"
+                    },
+                    {
+                        question: "आपके मित्र को वह पदोन्नति मिलती है जो आप चाहते थे, और आपको ईर्ष्या होती है। इस पर काबू पाने के लिए क्या सोचना चाहिए?",
+                        options: ["वह मित्र इसके लायक नहीं है", "मैं और मेहनत करूंगा", "सफलता और असफलता अनित्य हैं", "मैं नौकरी बदल दूंगा"],
+                        answer: 2,
+                        explanation: "आध्यात्मिक दृष्टि से, सफलता जैसी बाहरी चीजें अनित्य हैं। सच्चा सुख आत्मा में है, पद में नहीं। यह विचार मोह को कम करता है।"
+                    },
+                    {
+                        question: "कोई आपका अपमान करता है और आपको बदला लेने की तीव्र इच्छा होती है। एक आध्यात्मिक व्यक्ति क्या करने का प्रयास करेगा?",
+                        options: ["उसका और अधिक अपमान करेगा", "क्षमा का अभ्यास करेगा", "उससे संबंध तोड़ देगा", "पुलिस में शिकायत करेगा"],
+                        answer: 1,
+                        explanation: "सही अभ्यास यह समझना है कि अपमान शरीर या अहंकार का हुआ है, आत्मा का नहीं। इसलिए, क्षमा और शांति बनाए रखना मोह पर विजय है।"
+                    },
+                    {
+                        question: "आप दान करते हैं और फिर प्रशंसा की उम्मीद में सबको इसके बारे में बताते हैं। यह इच्छा किसका रूप है?",
+                        options: ["उदारता", "करुणा", "यश और कीर्ति के लिए मोह", "समझदारी"],
+                        answer: 2,
+                        explanation: "प्रशंसा या यश की इच्छा रखना भी एक प्रकार का मोह और मिथ्यात्व है, जहाँ हम बाहरी स्वीकृति में सुख खोजते हैं।"
+                    },
+                    {
+                        question: "आप एक सुंदर कार देखकर सोचते हैं, 'अगर मेरे पास यह कार होती, तो मैं वास्तव में खुश होता'। यह विचार क्या है?",
+                        options: ["एक अच्छा लक्ष्य", "व्यावहारिक विचार", "पुद्गल में सुख मानने का भ्रम", "आत्मविश्वास"],
+                        answer: 2,
+                        explanation: "यह मिथ्यात्व है, जहाँ हम मानते हैं कि सच्चा सुख भौतिक वस्तुओं (पुद्गल) से मिलता है, जबकि वास्तविक सुख आत्मा का गुण है।"
+                    },
+                    {
+                        question: "आप उपवास कर रहे हैं लेकिन लगातार स्वादिष्ट भोजन के बारे में सोच रहे हैं। यह क्या दर्शाता है?",
+                        options: ["मजबूत इच्छाशक्ति", "शरीर तप कर रहा है लेकिन मन मोह में है", "भूख लगना स्वाभाविक है", "तप ठीक नहीं है"],
+                        answer: 1,
+                        explanation: "शरीर से तप करने के बावजूद, यदि मन भोग-विलास में उलझा रहता है, तो यह दर्शाता है कि मोह अभी भी प्रबल है।"
+                    },
+                    {
+                        question: "आपको सोशल मीडिया पर दूसरों के जीवन से अपनी तुलना करने की आदत है। यह गतिविधि क्या मजबूत करती है?",
+                        options: ["आत्मविश्वास", "ज्ञान", "मोह और असंतोष", "सामाजिक संबंध"],
+                        answer: 2,
+                        explanation: "तुलना करने से ईर्ष्या, असंतोष और भौतिक वस्तुओं की लालसा बढ़ती है, जो मोह को और गहरा बनाती है।"
+                    },
+                    {
+                        question: "आप हर दिन 10 मिनट चुप रहकर, केवल अपने विचारों को देखने का फैसला करते हैं। इस अभ्यास का उद्देश्य क्या है?",
+                        options: ["समय बर्बाद करना", "ऊब दूर करना", "मोह को कमजोर करना और स्वयं को समझना", "याददाश्त बढ़ाना"],
+                        answer: 2,
+                        explanation: "आत्म-निरीक्षण और साक्षी-भाव विकसित करने से विचारों और भावनाओं पर पकड़ ढीली पड़ती है, जो मोह को कमजोर करने और आत्मा को समझने में मदद करता है।"
+                    },
+                    {
+                        question: "आपको अपने व्यवसाय में अधिक लाभ के लिए बेईमान होने का अवसर मिलता है। सही निर्णय क्या होगा?",
+                        options: ["अवसर का लाभ उठाना", "किसी को पता न चले ऐसे करना", "बेईमानी का त्याग करना", "किसी विशेषज्ञ की सलाह लेना"],
+                        answer: 2,
+                        explanation: "आत्मा की शुद्धि के लिए ईमानदारी और नैतिकता आवश्यक है। बेईमानी से प्राप्त लाभ कर्म बंधन और मोह को बढ़ाता है।"
+                    },
+                    {
+                        question: "आप पुराने कपड़े नहीं फेंक पा रहे हैं क्योंकि उनसे कई यादें जुड़ी हैं। यह क्या दर्शाता है?",
+                        options: ["संग्रहखोरी", "संवेदनशीलता", "अतीत और वस्तुओं से मोह", "देखभाल"],
+                        answer: 2,
+                        explanation: "निर्जीव वस्तुओं से भावनात्मक रूप से जुड़ जाना और उन्हें छोड़ न पाना भी मोह का एक सूक्ष्म रूप है।"
+                    }
+                ]
+            },
+            en: {
+                title: "The Soul's Enemy: 'Moha'",
+                questions: [
+                    // Chapter Questions
+                    {
+                        question: "What is hidden at the root of all suffering of all living beings in the world?",
+                        options: ["Anger", "Pride", "Attachment (Moha)", "Greed"],
+                        answer: 2,
+                        explanation: "According to the discourse, 'Moha' (attachment/delusion) is hidden at the root of all suffering, causing the soul to forget its true self."
+                    },
+                    {
+                        question: "What happens to the soul's spiritual stage (Gunasthanak) when the Mohaniya Karma weakens?",
+                        options: ["It goes down", "It remains stable", "It goes up", "It gets destroyed"],
+                        answer: 2,
+                        explanation: "As 'Moha' weakens, the soul's Gunasthanak rises, indicating spiritual progress."
+                    },
+                    {
+                        question: "Which Gunasthanak is attained upon the complete destruction of 'Moha'?",
+                        options: ["11th", "12th", "13th", "14th"],
+                        answer: 1,
+                        explanation: "Upon the complete destruction of 'Moha', the soul attains the 12th Gunasthanak, called 'Kshin Moh Vitrag'."
+                    },
+                    {
+                        question: "What is the 13th Gunasthanak called?",
+                        options: ["Kshin Moh", "Ayogi Kevali", "Sayogi Kevali", "Siddha"],
+                        answer: 2,
+                        explanation: "The attainment of omniscience (Kevaljnan) is the 13th Gunasthanak, known as 'Sayogi Kevali', as they are still active with mind, speech, and body."
+                    },
+                    {
+                        question: "In which Gunasthanak do the activities of mind, speech, and body completely cease?",
+                        options: ["12th", "13th", "14th", "In the Siddha state"],
+                        answer: 2,
+                        explanation: "In the 14th Gunasthanak, 'Ayogi Kevali', the enlightened being completely ceases the activities of mind, speech, and body."
+                    },
+                    {
+                        question: "What is the correct definition of 'Mithyatva' (false belief)?",
+                        options: ["To believe what was mine as mine", "To believe what was not mine as mine", "To believe everything is mine", "To believe nothing is mine"],
+                        answer: 1,
+                        explanation: "'Mithyatva' means 'to believe what was not mine as mine, and not to recognize what was truly mine'. It's a delusion of the intellect."
+                    },
+                    {
+                        question: "What is it to have a sense of ownership over things like body, family, and wealth?",
+                        options: ["Right Faith (Samyaktva)", "Knowledge", "Conduct", "False Belief (Mithyatva)"],
+                        answer: 3,
+                        explanation: "Having a sense of 'mine' towards these material (Pudgal) objects is 'Mithyatva', as they are impermanent."
+                    },
+                    {
+                        question: "When is the development of the soul possible?",
+                        options: ["When we indulge in the qualities of matter", "When the focus turns away from the external", "When one gets more wealth", "When one gets fame in society"],
+                        answer: 1,
+                        explanation: "The development of the soul is only possible when one recognizes the self and turns the focus away from external (Pudgal) objects."
+                    },
+                    {
+                        question: "Where does the soul go after attaining liberation (Moksha)?",
+                        options: ["To heaven", "To hell", "To Siddhashila", "Back to a human life"],
+                        answer: 2,
+                        explanation: "After destroying all eight karmas, the soul leaves the body and goes to Siddhashila (the realm of liberated souls) to experience infinite bliss."
+                    },
+                    {
+                        question: "What is the main difference between 'Gupti' (control) and 'Ayogi Dasha' (inactive state)?",
+                        options: ["They are the same", "Gupti is effortful, Ayogi Dasha is effortless", "Thoughts arise in Gupti, not in Ayogi", "Gupti is for Kevalis, Ayogi is for others"],
+                        answer: 1,
+                        explanation: "'Gupti' is a conscious, effortful restraint, whereas in 'Ayogi Dasha', the very inclination to act has ceased to exist."
+                    },
+                    {
+                        question: "What are the omniscient beings who have reached the 13th Gunasthanak called?",
+                        options: ["Ayogi Kevali", "Kshin Moh", "Sayogi Kevali", "Tirthankar"],
+                        answer: 2,
+                        explanation: "Omniscient beings at the 13th Gunasthanak are called 'Sayogi Kevali' because they are active through the yogas of mind, speech, and body."
+                    },
+                    {
+                        question: "What is the essence of the teachings of all Tirthankars?",
+                        options: ["To give charity", "To perform austerities", "To recognize and diminish 'Moha'", "To go on pilgrimages"],
+                        answer: 2,
+                        explanation: "The essence of all Tirthankars' teachings is one: recognize 'Moha', diminish it, and manifest the pure nature of the soul."
+                    },
+                    {
+                        question: "When can a religious act become 'Samyak Dharma' (Right Religion)?",
+                        options: ["When we give a lot of charity", "When 'Mithyatva' is broken", "When we fast", "When we go on a pilgrimage"],
+                        answer: 1,
+                        explanation: "Until 'Mithyatva' (false belief) is broken and one recognizes the true self, no religious act can become 'Samyak Dharma'."
+                    },
+                    {
+                        question: "What are the properties of 'Pudgal' (matter)?",
+                        options: ["Knowledge, Vision, Conduct", "Happiness, Peace, Bliss", "Form, Taste, Smell, Touch", "Anger, Pride, Deceit, Greed"],
+                        answer: 2,
+                        explanation: "Form (color), taste, smell, and touch are the properties of matter (Pudgal), not of the soul."
+                    },
+                    {
+                        question: "What is the result of indulging in the qualities of the soul?",
+                        options: ["It increases the worldly cycle", "It diminishes the worldly cycle", "It increases suffering", "One gets material wealth"],
+                        answer: 1,
+                        explanation: "Indulging in the qualities of the soul diminishes the cycle of birth and death and leads towards liberation."
+                    },
+                    {
+                        question: "Why did Lord Mahavir give sermons continuously for the last 48 hours?",
+                        options: ["It was his wish", "The people demanded it", "He had to exhaust his Tirthankar Naam Karma", "His lifespan karma was longer"],
+                        answer: 2,
+                        explanation: "Lord Mahavir had a larger balance of Tirthankar Naam Karma to exhaust, so he delivered continuous sermons to do so."
+                    },
+                    {
+                        question: "What happens to the bliss of the Siddha beings?",
+                        options: ["It decreases over time", "It never decreases", "It fluctuates", "It is distributed to other beings"],
+                        answer: 1,
+                        explanation: "Siddha beings experience the supreme bliss of their soul-nature for eternity, and their bliss never decreases."
+                    },
+                    {
+                        question: "The soul's developmental journey is based on which karma?",
+                        options: ["Jnanavaraniya Karma (Knowledge-obscuring)", "Ayushya Karma (Lifespan-determining)", "Mohaniya Karma (Deluding)", "Naam Karma (Body-determining)"],
+                        answer: 2,
+                        explanation: "The entire fourteen-stage spiritual development (Gunasthanak) is based solely on the Mohaniya Karma."
+                    },
+                    {
+                        question: "What is the true nature of the soul?",
+                        options: ["The body", "The mind", "Consciousness and eternal", "The owner of wealth"],
+                        answer: 2,
+                        explanation: "The true identification of the self is 'I am a soul, I am consciousness, I am eternal'."
+                    },
+                    {
+                        question: "In the spiritual realm, what is essential to think about for development?",
+                        options: ["What other people are doing", "How the soul can develop", "How to earn more money", "How to increase social status"],
+                        answer: 1,
+                        explanation: "In the spiritual realm, instead of getting caught up in material matters (Pudgal), it is essential to think about how the soul can develop and be purified."
+                    },
+                    // Scenario Questions
+                    {
+                        question: "You get a new, expensive phone and feel immense pride and attachment to it. This feeling is an example of what?",
+                        options: ["Knowledge", "Attachment (Moha)", "Detachment", "Conduct"],
+                        answer: 1,
+                        explanation: "Intense attachment and pride towards material objects is a clear example of 'Moha', which binds us to 'Pudgal' (matter)."
+                    },
+                    {
+                        question: "Your friend gets a promotion you wanted, and you feel jealous. To overcome this, what should you reflect upon?",
+                        options: ["That friend is not deserving", "I will work harder", "Success and failure are impermanent", "I will change my job"],
+                        answer: 2,
+                        explanation: "Spiritually, external things like success are impermanent. True happiness lies in the soul, not in a title. This thought reduces 'Moha'."
+                    },
+                    {
+                        question: "Someone insults you, and you feel a strong urge to retaliate. A spiritual person would try to...?",
+                        options: ["Insult them back more harshly", "Practice forgiveness", "Break ties with them", "File a police complaint"],
+                        answer: 1,
+                        explanation: "The right practice is to understand that the insult is to the body or ego, not the soul. Therefore, maintaining forgiveness and peace is a victory over 'Moha'."
+                    },
+                    {
+                        question: "You donate to a charity and then tell everyone about it, hoping for praise. This desire is a form of...?",
+                        options: ["Generosity", "Compassion", "Attachment to fame and recognition", "Wisdom"],
+                        answer: 2,
+                        explanation: "The desire for praise or fame is also a form of 'Moha' and 'Mithyatva', where we seek happiness in external validation."
+                    },
+                    {
+                        question: "You see a beautiful car and think, 'If I had this car, I would be truly happy.' This thought is a form of...?",
+                        options: ["A good goal", "A practical thought", "The delusion of finding happiness in matter (Pudgal)", "Self-confidence"],
+                        answer: 2,
+                        explanation: "This is 'Mithyatva', where we believe true happiness comes from material objects (Pudgal), whereas real happiness is a quality of the soul."
+                    },
+                    {
+                        question: "You are fasting but constantly thinking about the delicious food you will eat afterwards. What does this show?",
+                        options: ["Strong willpower", "The body is fasting but the mind is in 'Moha'", "It's natural to feel hungry", "The austerity is not proper"],
+                        answer: 1,
+                        explanation: "Despite physical austerity, if the mind remains entangled in worldly pleasures, it shows that 'Moha' is still strong."
+                    },
+                    {
+                        question: "You have a habit of scrolling through social media, comparing your life to others. This activity strengthens...?",
+                        options: ["Self-confidence", "Knowledge", "Attachment (Moha) and dissatisfaction", "Social connections"],
+                        answer: 2,
+                        explanation: "Comparison increases envy, dissatisfaction, and craving for material things, which makes 'Moha' more intense."
+                    },
+                    {
+                        question: "You decide to spend 10 minutes every day in silence, just observing your thoughts without judgment. What is this practice aimed at?",
+                        options: ["Wasting time", "Relieving boredom", "Weakening 'Moha' and understanding the self", "Improving memory"],
+                        answer: 2,
+                        explanation: "Self-observation and witnessing helps to loosen the grip on thoughts and feelings, which aids in weakening 'Moha' and understanding the soul."
+                    },
+                    {
+                        question: "You get an opportunity to be dishonest in your business for a large profit. What would be the right decision?",
+                        options: ["Seize the opportunity", "Do it without anyone knowing", "Reject the dishonesty", "Consult an expert"],
+                        answer: 2,
+                        explanation: "Honesty and ethics are necessary for soul purification. Gains from dishonesty increase karmic bondage and 'Moha'."
+                    },
+                    {
+                        question: "You can't discard old clothes because many memories are attached to them. What does this indicate?",
+                        options: ["Hoarding", "Sensitivity", "Attachment (Moha) to the past and objects", "Carefulness"],
+                        answer: 2,
+                        explanation: "Getting emotionally attached to inanimate objects and being unable to let them go is also a subtle form of 'Moha'."
+                    }
+                ]
+            }
+        };
+
+        // --- SCRIPT LOGIC ---
+        let currentLanguage = 'gu';
+        let currentQuestions = [];
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            quizContainer.innerHTML = '';
+            
+            // Set main title and body class for font
+            document.getElementById('main-title').textContent = quizData[currentLanguage].title;
+            document.body.className = `bg-gray-100 lang-${currentLanguage}`;
+
+
+            currentQuestions.forEach((q, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'bg-white rounded-xl shadow-md p-6 mb-6';
+
+                const questionText = document.createElement('p');
+                questionText.className = 'text-xl font-semibold text-gray-800 mb-4';
+                questionText.textContent = `${index + 1}. ${q.question}`;
+
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'grid grid-cols-1 gap-3';
+                optionsContainer.id = `options-${index}`;
+
+                q.options.forEach((option, optionIndex) => {
+                    const optionBtn = document.createElement('button');
+                    optionBtn.className = 'option-btn w-full text-left p-3 bg-gray-100 border border-gray-200 rounded-lg hover:bg-blue-100 hover:border-blue-400';
+                    optionBtn.textContent = option;
+                    optionBtn.onclick = () => checkAnswer(index, optionIndex);
+                    optionsContainer.appendChild(optionBtn);
+                });
+
+                const resultContainer = document.createElement('div');
+                resultContainer.id = `result-${index}`;
+                resultContainer.className = 'hidden mt-4 p-4 rounded-lg';
+
+                questionCard.appendChild(questionText);
+                questionCard.appendChild(optionsContainer);
+                questionCard.appendChild(resultContainer);
+                quizContainer.appendChild(questionCard);
+            });
+        }
+
+        function checkAnswer(questionIndex, selectedOptionIndex) {
+            const question = currentQuestions[questionIndex];
+            const optionsContainer = document.getElementById(`options-${questionIndex}`);
+            const resultContainer = document.getElementById(`result-${questionIndex}`);
+            const optionButtons = optionsContainer.children;
+
+            // Disable all buttons for this question
+            optionsContainer.classList.add('disabled-options');
+            for(let btn of optionButtons) {
+                btn.disabled = true;
+            }
+
+            const selectedButton = optionButtons[selectedOptionIndex];
+            const correctButton = optionButtons[question.answer];
+
+            if (selectedOptionIndex === question.answer) {
+                selectedButton.classList.add('correct');
+                resultContainer.innerHTML = `<p class="font-bold text-green-800">સાચો જવાબ!</p><p class="text-green-700">${question.explanation}</p>`;
+                resultContainer.className = 'mt-4 p-4 rounded-lg bg-green-100 border border-green-200';
+            } else {
+                selectedButton.classList.add('incorrect');
+                correctButton.classList.add('correct');
+                resultContainer.innerHTML = `<p class="font-bold text-red-800">ખોટો જવાબ.</p><p class="text-red-700">${question.explanation}</p>`;
+                resultContainer.className = 'mt-4 p-4 rounded-lg bg-red-100 border border-red-200';
+            }
+
+            resultContainer.classList.remove('hidden');
+            
+            // Scroll to the next question if it exists
+            const nextQuestionCard = document.getElementById('quiz-container').children[questionIndex + 1];
+            if (nextQuestionCard) {
+                setTimeout(() => {
+                    nextQuestionCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 1000);
+            }
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            currentQuestions = shuffleArray([...quizData[lang].questions]);
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial load
+        window.onload = () => {
+            changeLanguage('gu');
+        };
+    </script>
+
+</body>
+</html>
